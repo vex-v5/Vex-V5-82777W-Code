@@ -169,8 +169,8 @@ void opcontrol() {
 
     //chassis.tank(); // Tank control
     //chassis.arcade_standard(ez::SPLIT); // Standard split arcade
-    chassis.arcade_standard(ez::SINGLE); // Standard single arcade
-    // chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
+    //chassis.arcade_standard(ez::SINGLE); // Standard single arcade
+    chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
     // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
 
     // . . .
@@ -180,12 +180,7 @@ void opcontrol() {
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       clawIntake.move(127);
       clawOpenClose.move(127);
-    }
-    else{
-      clawIntake.move(0);
-      clawOpenClose.move(0);
-    }
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       clawIntake.move(-127);
       clawOpenClose.move(-127);
     } else {
@@ -194,18 +189,14 @@ void opcontrol() {
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      toggle.move(50);
+      toggle.move(-50);
     } else {
       toggle.move(0);
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-      lift.move(110);  
-    }
-    else{
-      lift.move(0);
-    }
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+      lift.move(110);
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
       lift.move(-100);
     } else {
       lift.move(0);
