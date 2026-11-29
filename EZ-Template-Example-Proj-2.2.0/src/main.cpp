@@ -199,9 +199,9 @@ void opcontrol() {
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-      lift.move(110);  
+      lift.move(100);  
     }
-    else{
+    else {
       lift.move(0);
     }
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
@@ -214,7 +214,7 @@ void opcontrol() {
              master.get_digital(pros::E_CONTROLLER_DIGITAL_R2));
     master.print(1, 0, "L1:%d L2:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_L1),
              master.get_digital(pros::E_CONTROLLER_DIGITAL_L2));
-    master.print(2, 0, "A:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_A));
+    master.print(2, 0, "B:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_B));
 
     pros::delay(ez::util::DELAY_TIME); // This is used for timer calculations!
 
