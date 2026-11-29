@@ -189,7 +189,7 @@ void opcontrol() {
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      toggle.move(-50);
+      toggle.move(-100);
     } else {
       toggle.move(0);
     }
