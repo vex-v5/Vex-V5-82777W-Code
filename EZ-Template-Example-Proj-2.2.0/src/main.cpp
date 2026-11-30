@@ -190,11 +190,8 @@ void opcontrol() {
       lift.move(0);
     }
 
-    master.print(0, 0, "R1:%d R2:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_R1),
-             master.get_digital(pros::E_CONTROLLER_DIGITAL_R2));
-    master.print(1, 0, "L1:%d L2:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_L1),
-             master.get_digital(pros::E_CONTROLLER_DIGITAL_L2));
-    master.print(2, 0, "A:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_A));
+    const auto positions = lift.get_positions();
+    master.print(0, 0, "Lift: %.0f %.0f", positions[0], positions[1]);
 
     pros::delay(ez::util::DELAY_TIME); // This is used for timer calculations!
 
