@@ -6,11 +6,11 @@
 /////
 
 
-const int DRIVE_SPEED = 110; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
+const int DRIVE_SPEED = 50; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
                              // If this is 127 and the robot tries to heading correct, it's only correcting by
                              // making one side slower.  When this is 87%, it's correcting by making one side
                              // faster and one side slower, giving better heading correction.
-const int TURN_SPEED  = 90;
+const int TURN_SPEED  = 20;
 const int SWING_SPEED = 90;
 
 
@@ -243,7 +243,27 @@ void interfered_example() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
+void motor_test() {
+  chassis.set_tank(60, 60);
+  pros::delay(1000);
+  chassis.set_tank(0, 0);
+}
+
 void auton(){
-  toggle.move(100);
-  
+  chassis.set_drive_pid(-20, DRIVE_SPEED);
+  chassis.wait_drive();
+  toggle.move(-100);
+  pros::delay(1000);
+  toggle.move(0);
+  chassis.set_drive_pid(24, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(22, DRIVE_SPEED);
+  chassis.wait_drive();
+  clawOpenClose.move(20);
+  pros::delay(1000);
+  clawIntake.move(-75);
+  clawOpenClose.move(50);
+  pros::delay(2000);
 }

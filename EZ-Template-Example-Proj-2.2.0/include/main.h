@@ -92,10 +92,6 @@ inline pros::MotorGroup lift({9, -16});
 inline pros::Motor clawIntakeLeft(-4);
 inline pros::Motor clawIntakeRight(15);
 inline pros::MotorGroup clawIntake({-4, 15});
-inline pros::Motor backLeft(1);
-inline pros::Motor frontLeft(14);
-inline pros::Motor backRight(7);
-inline pros::Motor frontRight(10);
 
 inline pros::Controller master(pros::E_CONTROLLER_MASTER);
 #endif  // _PROS_MAIN_H_
