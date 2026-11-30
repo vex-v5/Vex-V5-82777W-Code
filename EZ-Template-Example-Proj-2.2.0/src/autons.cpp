@@ -1,6 +1,5 @@
 #include "main.h"
 
-
 /////
 // For instalattion, upgrading, documentations and tutorials, check out website!
 // https://ez-robotics.github.io/EZ-Template/
@@ -244,3 +243,7 @@ void interfered_example() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
+void auton(){
+  toggle.move(100);
+  
+}

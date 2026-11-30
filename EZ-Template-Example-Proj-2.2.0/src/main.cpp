@@ -2,20 +2,7 @@
 
 //motor setup
 //isaac is not dumb
-pros::Motor toggle(18);
-pros::Motor clawOpenClose(11);
-pros::Motor liftLeft(9);
-pros::Motor liftRight(16);
-pros::MotorGroup lift({9, -16});
-pros::Motor clawIntakeLeft(-4);
-pros::Motor clawIntakeRight(15);
-pros::MotorGroup clawIntake({-4, 15});
-pros::Motor backLeft(1);
-pros::Motor frontLeft(14);
-pros::Motor backRight(7);
-pros::Motor frontRight(10);
 
-pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 // Chassis constructor
 Drive chassis (
