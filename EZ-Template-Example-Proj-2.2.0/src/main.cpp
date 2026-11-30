@@ -15,7 +15,7 @@ Drive chassis (
   ,{7, 10}
 
   // IMU Port
-  ,20
+  ,13
 
   // Wheel Diameter (Remember, 4" wheels are actually 4.125!)
   //    (or tracking wheel diameter)
@@ -58,7 +58,7 @@ Drive chassis (
  */
 void initialize() {
   pros::delay(500); // Stop the user from doing anything while legacy ports configure.
-
+  Auton("My auton",auton);
   // Configure your chassis controls
   chassis.toggle_modify_curve_with_controller(true); // Enables modifying the controller curve with buttons on the joysticks
   chassis.set_active_brake(0); // Sets the active brake kP. We recommend 0.1.
@@ -71,7 +71,6 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.add_autons({
-    Auton("Motor test\n\nDrive forward 1 second, no sensors.", motor_test),
     Auton("My auton", auton),
     Auton("Example Drive\n\nDrive forward and come back.", drive_example),
     Auton("Example Turn\n\nTurn 3 times.", turn_example),

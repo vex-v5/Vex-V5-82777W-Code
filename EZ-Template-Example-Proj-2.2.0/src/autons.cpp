@@ -243,11 +243,7 @@ void interfered_example() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
-void motor_test() {
-  chassis.set_tank(60, 60);
-  pros::delay(1000);
-  chassis.set_tank(0, 0);
-}
+
 
 void auton(){
   chassis.set_drive_pid(-20, DRIVE_SPEED);
