@@ -15,7 +15,7 @@ Drive chassis (
   ,{7, 10}
 
   // IMU Port
-  ,13
+  ,20
 
   // Wheel Diameter (Remember, 4" wheels are actually 4.125!)
   //    (or tracking wheel diameter)
@@ -58,7 +58,7 @@ Drive chassis (
  */
 void initialize() {
   pros::delay(500); // Stop the user from doing anything while legacy ports configure.
-  Auton("My auton",auton);
+
   // Configure your chassis controls
   chassis.toggle_modify_curve_with_controller(true); // Enables modifying the controller curve with buttons on the joysticks
   chassis.set_active_brake(0); // Sets the active brake kP. We recommend 0.1.
