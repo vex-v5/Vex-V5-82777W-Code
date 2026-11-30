@@ -154,11 +154,17 @@ void opcontrol() {
   
   while (true) {
 
-    //chassis.tank(); // Tank control
-    //chassis.arcade_standard(ez::SPLIT); // Standard split arcade
-    //chassis.arcade_standard(ez::SINGLE); // Standard single arcade
-    chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
-    // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      chassis.set_tank(110, -110);
+      toggle.move(-100);
+    } else {
+      //chassis.tank(); // Tank control
+      chassis.arcade_standard(ez::SPLIT); // Standard split arcade
+      //chassis.arcade_standard(ez::SINGLE); // Standard single arcade
+      //chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
+      // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
+      toggle.move(0);
+    }
 
     // . . .
     // Put more user control code here!
@@ -173,12 +179,6 @@ void opcontrol() {
     } else {
       clawIntake.move(0);
       clawOpenClose.move(0);
-    }
-
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      toggle.move(-100);
-    } else {
-      toggle.move(0);
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
