@@ -152,11 +152,22 @@ void autonomous() {
 void opcontrol() {
   // This is preference to what you like to drive on.
   chassis.set_drive_brake(MOTOR_BRAKE_COAST);
-  
-  while (true) {
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      chassis.set_tank(110, -110);
+  bool l1_was_pressed = false;
+  bool lift_target_active = false;
+
+  while (true) {
+    const bool l1_pressed = master.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
+
+    if (l1_pressed) {
+      chassis.set_tank(-110, -110);
+      if (!l1_was_pressed) {
+        if (lift.move_absolute(-10, 100) == PROS_ERR) {
+          printf("Lift position command failed\n");
+        } else {
+          lift_target_active = true;
+        }
+      }
       toggle.move(-100);
     } else {
       //chassis.tank(); // Tank control
@@ -166,6 +177,7 @@ void opcontrol() {
       // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
       toggle.move(0);
     }
+    l1_was_pressed = l1_pressed;
 
     // . . .
     // Put more user control code here!
@@ -184,14 +196,17 @@ void opcontrol() {
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
       lift.move(110);
+      lift_target_active = false;
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
       lift.move(-100);
-    } else {
+      lift_target_active = false;
+    } else if (!lift_target_active) {
       lift.move(0);
     }
 
     const auto positions = lift.get_positions();
-    master.print(0, 0, "Lift: %.0f %.0f", positions[0], positions[1]);
+    master.print(0, 0, "L:%5d R:%5d", static_cast<int>(positions[0]),
+                 static_cast<int>(positions[1]));
 
     pros::delay(ez::util::DELAY_TIME); // This is used for timer calculations!
 
