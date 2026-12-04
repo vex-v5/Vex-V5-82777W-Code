@@ -151,7 +151,7 @@ void autonomous() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on.
-  chassis.set_drive_brake(MOTOR_BRAKE_COAST);
+  chassis.set_drive_brake(MOTOR_BRAKE_HOLD);
 
   bool l1_was_pressed = false;
   bool lift_target_active = false;
@@ -184,14 +184,11 @@ void opcontrol() {
     // . . .
     // R1 runs the intake forward; R2 reverses it.
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      clawIntake.move(127);
-      clawOpenClose.move(127);
+      claw.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      clawIntake.move(-127);
-      clawOpenClose.move(-127);
+      claw.move(-127);
     } else {
-      clawIntake.move(0);
-      clawOpenClose.move(0);
+      claw.move(0);
     }
 
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
@@ -200,7 +197,7 @@ void opcontrol() {
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
       lift.move(-100);
       lift_target_active = false;
-    } else if (!lift_target_active) {
+    } else if (!lift_target_active){
       lift.move(0);
     }
 
