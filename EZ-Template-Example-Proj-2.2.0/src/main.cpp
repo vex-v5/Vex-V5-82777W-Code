@@ -2,20 +2,7 @@
 
 //motor setup
 //isaac is not dumb
-pros::Motor toggle(18);
-pros::Motor clawOpenClose(11);
-pros::Motor liftLeft(9);
-pros::Motor liftRight(16);
-pros::MotorGroup lift({9, -16});
-pros::Motor clawIntakeLeft(-4);
-pros::Motor clawIntakeRight(15);
-pros::MotorGroup clawIntake({-4, 15});
-pros::Motor backLeft(1);
-pros::Motor frontLeft(14);
-pros::Motor backRight(7);
-pros::Motor frontRight(10);
 
-pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 // Chassis constructor
 Drive chassis (
@@ -70,9 +57,6 @@ Drive chassis (
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  // Print our branding over your terminal :D
-  ez::print_ez_template();
-  
   pros::delay(500); // Stop the user from doing anything while legacy ports configure.
 
   // Configure your chassis controls
@@ -87,6 +71,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.add_autons({
+    Auton("My auton", auton),
     Auton("Example Drive\n\nDrive forward and come back.", drive_example),
     Auton("Example Turn\n\nTurn 3 times.", turn_example),
     Auton("Drive and Turn\n\nDrive forward, turn, come back. ", drive_and_turn),
@@ -145,8 +130,8 @@ void autonomous() {
   chassis.reset_gyro(); // Reset gyro position to 0
   chassis.reset_drive_sensor(); // Reset drive sensors to 0
   chassis.set_drive_brake(MOTOR_BRAKE_HOLD); // Set motors to hold.  This helps autonomous consistency.
-
   ez::as::auton_selector.call_selected_auton(); // Calls selected auton from autonomous selector.
+
 }
 
 
@@ -167,28 +152,41 @@ void autonomous() {
 void opcontrol() {
   // This is preference to what you like to drive on.
   chassis.set_drive_brake(MOTOR_BRAKE_COAST);
-  
-  while (true) {
 
-    //chassis.tank(); // Tank control
-    //chassis.arcade_standard(ez::SPLIT); // Standard split arcade
-    // chassis.arcade_standard(ez::SINGLE); // Standard single arcade
-    // chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
-    // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
+  bool l1_was_pressed = false;
+  bool lift_target_active = false;
+
+  while (true) {
+    const bool l1_pressed = master.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
+
+    if (l1_pressed) {
+      chassis.set_tank(-110, -110);
+      if (!l1_was_pressed) {
+        if (lift.move_absolute(-10, 100) == PROS_ERR) {
+          printf("Lift position command failed\n");
+        } else {
+          lift_target_active = true;
+        }
+      }
+      toggle.move(-100);
+    } else {
+      //chassis.tank(); // Tank control
+      chassis.arcade_standard(ez::SPLIT); // Standard split arcade
+      //chassis.arcade_standard(ez::SINGLE); // Standard single arcade
+      //chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
+      // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
+      toggle.move(0);
+    }
+    l1_was_pressed = l1_pressed;
 
     // . . .
     // Put more user control code here!
     // . . .
     // R1 runs the intake forward; R2 reverses it.
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       clawIntake.move(127);
       clawOpenClose.move(127);
-    }
-    else{
-      clawIntake.move(0);
-      clawOpenClose.move(0);
-    }
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       clawIntake.move(-127);
       clawOpenClose.move(-127);
     } else {
@@ -196,33 +194,23 @@ void opcontrol() {
       clawOpenClose.move(0);
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      toggle.move(50);
-    } else {
-      toggle.move(0);
-    }
-
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      lift.move(110);  
-    }
-    else{
-      lift.move(0);
-    }
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+      lift.move(110);
+      lift_target_active = false;
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
       lift.move(-100);
-    } else {
+      lift_target_active = false;
+    } else if (!lift_target_active) {
       lift.move(0);
     }
 
-    master.print(0, 0, "R1:%d R2:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_R1),
-             master.get_digital(pros::E_CONTROLLER_DIGITAL_R2));
-    master.print(1, 0, "L1:%d L2:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_L1),
-             master.get_digital(pros::E_CONTROLLER_DIGITAL_L2));
-    master.print(2, 0, "A:%d", master.get_digital(pros::E_CONTROLLER_DIGITAL_A));
+    const auto positions = lift.get_positions();
+    master.print(0, 0, "L:%5d R:%5d", static_cast<int>(positions[0]),
+                 static_cast<int>(positions[1]));
 
     pros::delay(ez::util::DELAY_TIME); // This is used for timer calculations!
 
-    chassis.move(Controller1.Axis3.position());
-    chassis.turn(Controller1.Axis4.position());
+    //chassis.move(Controller1.Axis3.position());
+    //chassis.turn(Controller1.Axis4.position());
   }
 }
