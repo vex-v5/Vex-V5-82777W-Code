@@ -15,4 +15,8 @@ void interfered_example();
 void default_constants();
 void one_mogo_constants();
 void two_mogo_constants();
+<<<<<<< HEAD
 void auton();
+=======
+void auton();
+>>>>>>> 3b05c6cf8b8b7966120999937093c63ccc2402c6

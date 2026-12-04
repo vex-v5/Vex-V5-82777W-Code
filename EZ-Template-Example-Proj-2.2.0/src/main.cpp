@@ -157,27 +157,23 @@ void opcontrol() {
   bool lift_target_active = false;
 
   while (true) {
-    const bool l1_pressed = master.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
 
-    if (l1_pressed) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+    
+    
       chassis.set_tank(-110, -110);
-      if (!l1_was_pressed) {
-        if (lift.move_absolute(-10, 100) == PROS_ERR) {
-          printf("Lift position command failed\n");
-        } else {
-          lift_target_active = true;
-        }
-      }
       toggle.move(-100);
-    } else {
+    }
+    else {
+      toggle.move(0);
+    }
       //chassis.tank(); // Tank control
       chassis.arcade_standard(ez::SPLIT); // Standard split arcade
       //chassis.arcade_standard(ez::SINGLE); // Standard single arcade
       //chassis.arcade_flipped(ez::SPLIT); // Flipped split arcade
       // chassis.arcade_flipped(ez::SINGLE); // Flipped single arcade
-      toggle.move(0);
-    }
-    l1_was_pressed = l1_pressed;
+
+
 
     // . . .
     // Put more user control code here!
