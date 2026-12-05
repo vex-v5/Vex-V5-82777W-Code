@@ -257,9 +257,7 @@ void auton(){
   chassis.wait_drive();
   chassis.set_drive_pid(22, DRIVE_SPEED);
   chassis.wait_drive();
-  clawOpenClose.move(20);
   pros::delay(1000);
-  clawIntake.move(-75);
-  clawOpenClose.move(50);
+  claw.move(-75);
   pros::delay(2000);
 }
