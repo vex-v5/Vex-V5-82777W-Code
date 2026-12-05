@@ -6,11 +6,11 @@
 /////
 
 
-const int DRIVE_SPEED = 50; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
+const int DRIVE_SPEED = 80; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
                              // If this is 127 and the robot tries to heading correct, it's only correcting by
                              // making one side slower.  When this is 87%, it's correcting by making one side
                              // faster and one side slower, giving better heading correction.
-const int TURN_SPEED  = 20;
+const int TURN_SPEED  = 60;
 const int SWING_SPEED = 90;
 
 
@@ -246,18 +246,30 @@ void interfered_example() {
 
 
 void auton(){
-  chassis.set_drive_pid(-20, DRIVE_SPEED);
+  chassis.set_drive_pid(-2, DRIVE_SPEED);
   chassis.wait_drive();
   toggle.move(-100);
   pros::delay(1000);
   toggle.move(0);
-  chassis.set_drive_pid(24, DRIVE_SPEED);
+  chassis.set_drive_pid(40, DRIVE_SPEED);
   chassis.wait_drive();
-  chassis.set_turn_pid(-90, TURN_SPEED);
+  chassis.set_turn_pid(90,TURN_SPEED);
   chassis.wait_drive();
-  chassis.set_drive_pid(22, DRIVE_SPEED);
+  chassis.set_drive_pid(18, DRIVE_SPEED);
   chassis.wait_drive();
+  claw.move(75);
   pros::delay(1000);
   claw.move(-75);
   pros::delay(2000);
+  chassis.set_turn_pid(90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(18, DRIVE_SPEED);
+  chassis.wait_drive();
+  lift.move(50);
+  pros::delay(500);
+  lift.move(-25);
+  pros::delay(500);
+  claw.move(-50);
+  pros::delay(1000);
+  claw.move(0);
 }
