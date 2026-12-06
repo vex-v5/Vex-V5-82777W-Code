@@ -157,8 +157,13 @@ void opcontrol() {
   bool lift_target_active = false;
 
   while (true) {
+<<<<<<< HEAD
     claw.move(-127);
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+=======
+
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
+>>>>>>> d8791f80852b42684e6c6e8b198b1e94c7b4e83a
     
     
       chassis.set_tank(-110, -110);
