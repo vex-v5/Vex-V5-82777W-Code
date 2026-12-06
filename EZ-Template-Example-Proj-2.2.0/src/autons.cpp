@@ -246,18 +246,34 @@ void interfered_example() {
 
 
 void auton(){
+  claw.move(-75);
   chassis.set_drive_pid(-2, DRIVE_SPEED);
   chassis.wait_drive();
   toggle.move(-100);
   pros::delay(1000);
   toggle.move(0);
-  chassis.set_drive_pid(40, DRIVE_SPEED);
+  chassis.set_drive_pid(18, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(20, DRIVE_SPEED);
+  chassis.wait_drive();
+  lift.move(50);
+  pros::delay(1000);
+  lift.move(-50);
+  claw.move(75);
+  pros::delay(1000);
+  lift.move(0);
+  chassis.set_drive_pid(-18, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(22, DRIVE_SPEED);
   chassis.wait_drive();
   chassis.set_turn_pid(90,TURN_SPEED);
   chassis.wait_drive();
   chassis.set_drive_pid(18, DRIVE_SPEED);
   chassis.wait_drive();
-  claw.move(75);
   pros::delay(1000);
   claw.move(-75);
   pros::delay(2000);
