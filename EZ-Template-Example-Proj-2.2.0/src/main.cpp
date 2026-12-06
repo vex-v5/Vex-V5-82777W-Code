@@ -157,8 +157,8 @@ void opcontrol() {
   bool lift_target_active = false;
 
   while (true) {
-
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+    claw.move(-127);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
     
     
       chassis.set_tank(-110, -110);
@@ -187,10 +187,10 @@ void opcontrol() {
       claw.move(0);
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       lift.move(110);
       lift_target_active = false;
-    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       lift.move(-100);
       lift_target_active = false;
     } else if (!lift_target_active){
