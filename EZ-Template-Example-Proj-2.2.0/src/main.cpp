@@ -2,7 +2,7 @@
 
 //motor setup
 //isaac is not dumb
-
+//minceraft
 
 // Chassis constructor
 Drive chassis (
@@ -151,7 +151,7 @@ void autonomous() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on.
-  chassis.set_drive_brake(MOTOR_BRAKE_HOLD);
+  chassis.set_drive_brake(MOTOR_BRAKE_BRAKE); // Hold for more consistent driving
 
   bool l1_was_pressed = false;
   bool lift_target_active = false;
