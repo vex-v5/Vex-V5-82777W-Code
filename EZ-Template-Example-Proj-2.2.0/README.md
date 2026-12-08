@@ -16,9 +16,10 @@ To get your teammates' latest changes later, run `git pull`.
 ## 2. Install PROS
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/).
-2. In VS Code, open the **Extensions** panel (`Ctrl+Shift+X`), search for **PROS**, and install the extension from **sigbots**.
-3. Restart VS Code. The first time it starts, the extension downloads the PROS command-line tool and the compiler. Let it finish.
-4. Check that it worked: open a terminal in VS Code (`` Ctrl+` ``) and run `pros --version`.
+2. In VS Code, open the **Extensions** panel (`Ctrl+Shift+X`), search for **VEX Robotics**, and install the extension from **VEX Robotics**. It installs the USB drivers for the V5 Brain and controller, and lets you update the Brain's firmware (VEXos).
+3. In the same panel, search for **PROS** and install the extension from **sigbots**.
+4. Restart VS Code. The first time it starts, the PROS extension downloads the PROS command-line tool and the compiler. Let it finish.
+5. Check that it worked: open a terminal in VS Code (`` Ctrl+` ``) and run `pros --version`.
 
 You don't need to install EZ-Template separately. It's already included in this project (`firmware/EZ-Template.a` and `include/EZ-Template/`). Keep it at version 2.2.0. The code is written for 2.2.0's functions, and newer versions won't compile it.
 
