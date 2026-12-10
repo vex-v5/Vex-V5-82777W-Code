@@ -270,7 +270,7 @@ chassis.set_swing_pid(ez::RIGHT_SWING, 70, TURN_SPEED);
 
   //lift down
   lift.move(-90);
-  pros::delay(750);
+  pros::delay(800);
   lift.move(0);
   claw.move(127);
   pros::delay(100);
