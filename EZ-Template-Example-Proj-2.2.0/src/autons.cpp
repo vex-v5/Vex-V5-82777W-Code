@@ -259,18 +259,18 @@ void auton(){
 
 
 //swign to goal
-chassis.set_swing_pid(ez::LEFT_SWING, 62, TURN_SPEED);
+chassis.set_swing_pid(ez::RIGHT_SWING, 70, TURN_SPEED);
   chassis.wait_drive();
 
   //drive to goal
-  chassis.set_drive_pid(12, 100);
+  chassis.set_drive_pid(30, 90);
   lift.move(50);
    chassis.wait_drive();
   lift.move(0);
 
   //lift down
-  lift.move(-80);
-  pros::delay(600);
+  lift.move(-90);
+  pros::delay(750);
   lift.move(0);
   claw.move(127);
   pros::delay(100);
@@ -279,10 +279,10 @@ chassis.set_swing_pid(ez::LEFT_SWING, 62, TURN_SPEED);
     chassis.set_drive_pid(-19, DRIVE_SPEED);
    chassis.wait_drive();
 
-  chassis.set_turn_pid(33, TURN_SPEED);
+  chassis.set_turn_pid(40, TURN_SPEED);
   chassis.wait_drive();
 
-    chassis.set_drive_pid(33, DRIVE_SPEED);
+    chassis.set_drive_pid(29, DRIVE_SPEED);
       claw.move(127);
      lift.move(-60);
    chassis.wait_drive();
