@@ -259,12 +259,12 @@ void auton(){
 
 
 //swign to goal
-chassis.set_swing_pid(ez::LEFT_SWING, 62, TURN_SPEED);
+chassis.set_swing_pid(ez::LEFT_SWING, 62.5, TURN_SPEED);
   chassis.wait_drive();
 
   //drive to goal
-  chassis.set_drive_pid(12, 100);
-  lift.move(50);
+  chassis.set_drive_pid(13, 100);
+  lift.move(75);
    chassis.wait_drive();
   lift.move(0);
 
@@ -304,7 +304,7 @@ clawIntakeRight.move(-127);
   chassis.wait_drive();
 
 
-     chassis.set_drive_pid(18, DRIVE_SPEED);
+     chassis.set_drive_pid(21, DRIVE_SPEED);
      lift.move(60);
   chassis.wait_drive();
   lift.move(0);
@@ -317,7 +317,7 @@ clawIntakeRight.move(-127);
 
   chassis.set_drive_pid(-18, DRIVE_SPEED);
   chassis.wait_drive();
-  chassis.set_turn_pid(135, TURN_SPEED);
+  chassis.set_turn_pid(140, TURN_SPEED);
   chassis.wait_drive();
   chassis.set_drive_pid(23, DRIVE_SPEED);
   lift.move(-60);
@@ -326,7 +326,14 @@ clawIntakeRight.move(-127);
 clawIntakeLeft.move(-127);
 clawIntakeRight.move(-127);
 chassis.set_drive_pid(4, 20);
-
+chassis.wait_drive();
+claw.move(0);
+chassis.set_turn_pid(137, TURN_SPEED);
+chassis.wait_drive();
+chassis.set_drive_pid(12, 90);
+lift.move(50);
+chassis.wait_drive();
+lift.move(0);
 
 
   
@@ -373,4 +380,87 @@ chassis.set_drive_pid(4, 20);
   // claw.move(-50);
   // pros::delay(1000);
   // claw.move(0);
+}
+void auton_left(){
+    //toggle and claw close
+  claw.move(-100);
+  chassis.set_drive_pid(-1, DRIVE_SPEED);
+   chassis.wait_drive();
+   toggle.move(-110);
+   pros::delay(500);
+   toggle.move(0);
+   lift.move(127);
+   pros::delay(50);
+   lift.move(0);
+
+
+//swign to goal
+chassis.set_swing_pid(ez::RIGHT_SWING, 61.5, TURN_SPEED);
+  chassis.wait_drive();
+
+  //drive to goal
+  chassis.set_drive_pid(12, 100);
+  lift.move(50);
+   chassis.wait_drive();
+  lift.move(0);
+
+  //lift down
+  lift.move(-80);
+  pros::delay(600);
+  lift.move(0);
+  claw.move(127);
+  pros::delay(100);
+  claw.move(0);
+
+    chassis.set_drive_pid(-19, DRIVE_SPEED);
+   chassis.wait_drive();
+
+  chassis.set_turn_pid(-33, TURN_SPEED);
+  chassis.wait_drive();
+
+    chassis.set_drive_pid(33, DRIVE_SPEED);
+      claw.move(127);
+     lift.move(-60);
+   chassis.wait_drive();
+   lift.move(0);
+   claw.move(0);
+clawIntakeLeft.move(-127);
+clawIntakeRight.move(-127);
+  chassis.set_drive_pid(4, 15);
+  chassis.wait_drive();
+    claw.move(-127);
+    pros::delay(400);
+    lift.move(127);
+  pros::delay(100);
+  lift.move(0);
+    chassis.set_drive_pid(10, 100);
+    chassis.wait_drive();
+
+    chassis.set_turn_pid(-180, TURN_SPEED);
+  chassis.wait_drive();
+
+
+     chassis.set_drive_pid(18, DRIVE_SPEED);
+     lift.move(60);
+  chassis.wait_drive();
+  lift.move(0);
+  lift.move(-100);
+  pros::delay(600);
+  lift.move(0);
+  claw.move(127);
+  pros::delay(150);
+  claw.move(0);
+
+  chassis.set_drive_pid(-18, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-135, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(23, DRIVE_SPEED);
+  lift.move(-60);
+  chassis.wait_drive();
+  lift.move(0);
+clawIntakeLeft.move(-127);
+clawIntakeRight.move(-127);
+chassis.set_drive_pid(4, 20);
+
 }

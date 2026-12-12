@@ -16,3 +16,4 @@ void default_constants();
 void one_mogo_constants();
 void two_mogo_constants();
 void auton();
+void auton_left();
