@@ -258,14 +258,14 @@ void auton(){
    lift.move(0);
 
 
-//swign to goal
-chassis.set_swing_pid(ez::LEFT_SWING, 62.5, TURN_SPEED);
+  //swign to goal
+  chassis.set_swing_pid(ez::LEFT_SWING, 62.5, TURN_SPEED);
   chassis.wait_drive();
 
   //drive to goal
   chassis.set_drive_pid(13, 100);
   lift.move(60);
-   chassis.wait_drive();
+  chassis.wait_drive();
   lift.move(0);
 
   //lift down
@@ -276,36 +276,38 @@ chassis.set_swing_pid(ez::LEFT_SWING, 62.5, TURN_SPEED);
   pros::delay(100);
   claw.move(0);
 
-    chassis.set_drive_pid(-19, 120);
-   chassis.wait_drive();
-
+  //drive back and turn
+  chassis.set_drive_pid(-19, 120);
+  chassis.wait_drive();
   chassis.set_turn_pid(33, 100);
   chassis.wait_drive();
 
-    chassis.set_drive_pid(33, 127);
-      claw.move(127);
-     lift.move(-60);
-   chassis.wait_drive();
-   lift.move(0);
-   claw.move(0);
-clawIntakeLeft.move(-127);
-clawIntakeRight.move(-127);
+  //drive to scoring element and grab
+  chassis.set_drive_pid(33, 127);
+  claw.move(127);
+  lift.move(-60);
+  chassis.wait_drive();
+  lift.move(0);
+  claw.move(0);
+  clawIntakeLeft.move(-127);
+  clawIntakeRight.move(-127);
   chassis.set_drive_pid(4, 25);
   chassis.wait_drive();
-    claw.move(-127);
-    pros::delay(350);
-    lift.move(127);
+  claw.move(-127);
+  pros::delay(350);
+  lift.move(127);
   pros::delay(80);
   lift.move(0);
-    chassis.set_drive_pid(10, 127);
-    chassis.wait_drive();
- 
-    chassis.set_turn_pid(180, 90);
+  chassis.set_drive_pid(10, 127);
   chassis.wait_drive();
 
+  //turn to get other cup
+  chassis.set_turn_pid(180, 90);
+  chassis.wait_drive();
 
-     chassis.set_drive_pid(18.5, 120);
-     lift.move(55);
+  //drive to get cup
+  chassis.set_drive_pid(18.5, 120);
+  lift.move(55);
   chassis.wait_drive();
   lift.move(0);
   lift.move(-120);
@@ -314,7 +316,8 @@ clawIntakeRight.move(-127);
   claw.move(127);
   pros::delay(150);
   claw.move(0);
-
+  
+  //drive to stack
   chassis.set_drive_pid(-20, 120);
   chassis.wait_drive();
   chassis.set_turn_pid(135, 127);
@@ -323,26 +326,28 @@ clawIntakeRight.move(-127);
   lift.move(-80);
   chassis.wait_drive();
   lift.move(0);
-clawIntakeLeft.move(-127);
-clawIntakeRight.move(-127);
-chassis.set_drive_pid(5, 20);
-chassis.wait_drive();
-chassis.set_drive_pid(9, 100);
-claw.move(-127);
-pros::delay(400);
-claw.move(-20);
-lift.move(90);
-chassis.wait_drive();
-lift.move(0);
-chassis.set_turn_pid(263, 100);
-chassis.wait_drive();
-chassis.set_drive_pid(17.5, 127);
-lift.move(90);
-chassis.wait_drive();
-lift.move(0);
-lift.move(-127);
-pros::delay(450);
-lift.move(0);
+  clawIntakeLeft.move(-127);
+  clawIntakeRight.move(-127);
+  chassis.set_drive_pid(5, 20);
+  chassis.wait_drive();
+  chassis.set_drive_pid(9, 100);
+
+  //stack cups
+  claw.move(-127);
+  pros::delay(400);
+  claw.move(-20);
+  lift.move(90);
+  chassis.wait_drive();
+  lift.move(0);
+  chassis.set_turn_pid(263, 100);
+  chassis.wait_drive();
+  chassis.set_drive_pid(17.5, 127);
+  lift.move(90);
+  chassis.wait_drive();
+  lift.move(0);
+  lift.move(-127);
+  pros::delay(450);
+  lift.move(0);
 
 
 
