@@ -152,16 +152,14 @@ void autonomous() {
 void opcontrol() {
   // This is preference to what you like to drive on.
   chassis.set_drive_brake(MOTOR_BRAKE_BRAKE); // Hold for more consistent driving
+  lift.set_brake_modes(MOTOR_BRAKE_BRAKE); // Hold for more consistent lifting
 
   bool l1_was_pressed = false;
   bool lift_target_active = false;
 
   while (true) {
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
-    
-    
-      chassis.set_tank(-110, -110);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1) and master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       toggle.move(-100);
     }
     else {
