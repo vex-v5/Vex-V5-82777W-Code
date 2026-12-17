@@ -263,7 +263,7 @@ void auton(){
   chassis.wait_drive();
 
   //drive to goal
-  chassis.set_drive_pid(13, 100);
+  chassis.set_drive_pid(13, 120);
   lift.move(60);
   chassis.wait_drive();
   lift.move(0);
@@ -302,7 +302,7 @@ void auton(){
   chassis.wait_drive();
 
   //turn to get other cup
-  chassis.set_turn_pid(180, 90);
+  chassis.set_turn_pid(180, 100);
   chassis.wait_drive();
 
   //drive to get cup
