@@ -186,7 +186,7 @@ void opcontrol() {
     // Put more user control code here!
     // . . .
     // R1 runs the intake forward; R2 reverses it.
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2) and not master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2) and not master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       claw.move(127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1) and not master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       claw.move(-127);
