@@ -71,8 +71,8 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.add_autons({
-   //Auton("My auton", auton),
-   Auton("Left auton", mirror_test),
+   Auton("My auton", auton),
+   //Auton("Left auton", mirror_test),
     //Auton("Other auton", auton_left),
     Auton("Drive Example\n\nDrive forward and come back.", drive_example),
     Auton("Turn Example\n\nTurn 3 times.", turn_example),
