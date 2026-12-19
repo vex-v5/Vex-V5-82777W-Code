@@ -6,7 +6,7 @@
 /////
 
 
-const int DRIVE_SPEED = 80; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
+const int DRIVE_SPEED = 100; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
                              // If this is 127 and the robot tries to heading correct, it's only correcting by
                              // making one side slower.  When this is 87%, it's correcting by making one side
                              // faster and one side slower, giving better heading correction.
@@ -251,7 +251,7 @@ void auton(){
   //chassis.set_drive_pid(-1, DRIVE_SPEED);
   //chassis.wait_drive();
   toggle.move(-127);
-  pros::delay(600);
+  pros::delay(700);
   toggle.move(0);
   lift.move(70);
   pros::delay(50);
@@ -277,9 +277,9 @@ void auton(){
   claw.move(0);
 
   //drive back and turn
-  chassis.set_drive_pid(-19, 120);
+  chassis.set_drive_pid(-19, 127);
   chassis.wait_drive();
-  chassis.set_turn_pid(33, 100);
+  chassis.set_turn_pid(33, 110);
   chassis.wait_drive();
 
   //drive to scoring element and grab
@@ -302,15 +302,15 @@ void auton(){
   chassis.wait_drive();
 
   //turn to get other cup
-  chassis.set_turn_pid(180, 100);
+  chassis.set_turn_pid(182, 110);
   chassis.wait_drive();
 
   //drive to get cup
-  chassis.set_drive_pid(18.5, 120);
+  chassis.set_drive_pid(20, 127);
   lift.move(55);
   chassis.wait_drive();
   lift.move(0);
-  lift.move(-120);
+  lift.move(-100);
   pros::delay(400);
   lift.move(0);
   claw.move(127);
@@ -320,10 +320,10 @@ void auton(){
   //drive to stack
   chassis.set_drive_pid(-20, 120);
   chassis.wait_drive();
-  chassis.set_turn_pid(135, 127);
+  chassis.set_turn_pid(140, 127);
   chassis.wait_drive();
-  chassis.set_drive_pid(25, 100);
-  lift.move(-80);
+  chassis.set_drive_pid(23, 80);
+  lift.move(-60);
   chassis.wait_drive();
   lift.move(0);
   clawIntakeLeft.move(-127);
@@ -339,12 +339,13 @@ void auton(){
   lift.move(90);
   chassis.wait_drive();
   lift.move(0);
-  chassis.set_turn_pid(263, 100);
+  lift.move(86);
+  chassis.set_turn_pid(264, 110);
   chassis.wait_drive();
-  chassis.set_drive_pid(17.5, 127);
-  lift.move(90);
-  chassis.wait_drive();
+  chassis.set_drive_pid(17.5, 120);
+  pros::delay(75);
   lift.move(0);
+  chassis.wait_drive();
   lift.move(-127);
 }
 
@@ -443,16 +444,16 @@ void auton_left(){
 void mirror_test(){
   // toggle and claw close
   claw.move(-100);
-
+  
   toggle.move(-127);
-  pros::delay(600);
+  pros::delay(700);
   toggle.move(0);
   lift.move(70);
   pros::delay(50);
   lift.move(0);
 
   // swing to left goal
-  chassis.set_swing_pid(ez::RIGHT_SWING, -70, TURN_SPEED);
+  chassis.set_swing_pid(ez::RIGHT_SWING, -70, 100);
   chassis.wait_drive();
 
   // drive to goal
@@ -472,7 +473,7 @@ void mirror_test(){
   // drive back and turn
   chassis.set_drive_pid(-19, 120);
   chassis.wait_drive();
-  chassis.set_turn_pid(-33, 100);
+  chassis.set_turn_pid(-35, 100);
   chassis.wait_drive();
 
   // drive to scoring element and grab
@@ -504,7 +505,7 @@ void mirror_test(){
 
   // drive to get cup
   chassis.set_drive_pid(22, 120);
-  lift.move(55);
+  lift.move(60);
   chassis.wait_drive();
   lift.move(0);
 
@@ -544,12 +545,13 @@ void mirror_test(){
   lift.move(90);
   chassis.wait_drive();
   lift.move(0);
-
+  lift.move(50);
   chassis.set_turn_pid(-265, 100);
   chassis.wait_drive();
+  lift.move(0);
 
   chassis.set_drive_pid(18, 127);
-  lift.move(90);
+  lift.move(85);
   chassis.wait_drive();
   lift.move(0);
 
