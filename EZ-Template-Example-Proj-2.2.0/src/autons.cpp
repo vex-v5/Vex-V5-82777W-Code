@@ -473,7 +473,7 @@ void mirror_test(){
   // drive back and turn
   chassis.set_drive_pid(-19, 120);
   chassis.wait_drive();
-  chassis.set_turn_pid(-35, 100);
+  chassis.set_turn_pid(-37, 100);
   chassis.wait_drive();
 
   // drive to scoring element and grab
@@ -504,12 +504,12 @@ void mirror_test(){
   chassis.wait_drive();
 
   // drive to get cup
+  lift.move(40);
   chassis.set_drive_pid(22, 120);
-  lift.move(60);
   chassis.wait_drive();
   lift.move(0);
 
-  lift.move(-120);
+  lift.move(-90);
   pros::delay(400);
   lift.move(0);
 
@@ -551,7 +551,7 @@ void mirror_test(){
   lift.move(0);
 
   chassis.set_drive_pid(18, 127);
-  lift.move(85);
+  lift.move(75);
   chassis.wait_drive();
   lift.move(0);
 
