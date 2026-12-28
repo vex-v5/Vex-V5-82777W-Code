@@ -820,3 +820,115 @@ void auton_skills_right(){
   pros::delay(600);
   toggle.move(0);
 }
+
+///
+// Drivetrain motor check
+///
+// Spins every drive motor forward at the same voltage, measures each one, and prints a report.
+// Put the robot on a stand with the wheels off the ground, or give it about 4 feet of room in front.
+// Full report goes to the PROS terminal; a short summary shows on the controller screen.
+void drivetrain_test() {
+  const int TEST_VOLTAGE = 8000;  // millivolts (12000 is full power)
+  const int SPIN_UP_TIME = 700;   // ms to reach steady speed before measuring
+  const int SAMPLES = 10;         // readings averaged per motor, 20 ms apart
+
+  struct Reading {
+    const char* side;
+    int port;
+    bool connected;
+    double velocity;  // rpm, averaged
+    double current;   // mA, averaged
+    double temp;      // degrees C
+  };
+  std::vector<Reading> readings;
+  for (auto& m : chassis.left_motors)  readings.push_back({"L", m.get_port(), true, 0, 0, 0});
+  for (auto& m : chassis.right_motors) readings.push_back({"R", m.get_port(), true, 0, 0, 0});
+
+  // Collect every drive motor in the same order as the readings
+  std::vector<pros::Motor*> motors;
+  for (auto& m : chassis.left_motors)  motors.push_back(&m);
+  for (auto& m : chassis.right_motors) motors.push_back(&m);
+
+  // Spin everything forward
+  for (auto m : motors) m->move_voltage(TEST_VOLTAGE);
+  pros::delay(SPIN_UP_TIME);
+
+  // Sample each motor while spinning
+  for (int s = 0; s < SAMPLES; s++) {
+    for (size_t i = 0; i < motors.size(); i++) {
+      double vel = motors[i]->get_actual_velocity();
+      if (vel == PROS_ERR_F) {
+        readings[i].connected = false;
+        continue;
+      }
+      readings[i].velocity += vel / SAMPLES;
+      readings[i].current += motors[i]->get_current_draw() / (double)SAMPLES;
+    }
+    pros::delay(20);
+  }
+
+  // Stop
+  for (auto m : motors) m->move_voltage(0);
+
+  for (size_t i = 0; i < motors.size(); i++) {
+    readings[i].temp = motors[i]->get_temperature();
+    if (readings[i].temp == PROS_ERR_F) readings[i].connected = false;
+  }
+
+  // Averages for comparison
+  double left_sum = 0, right_sum = 0;
+  int left_n = 0, right_n = 0;
+  for (auto& r : readings) {
+    if (!r.connected) continue;
+    if (r.side[0] == 'L') { left_sum += r.velocity; left_n++; }
+    else                  { right_sum += r.velocity; right_n++; }
+  }
+  double left_avg = left_n ? left_sum / left_n : 0;
+  double right_avg = right_n ? right_sum / right_n : 0;
+  double all_avg = (left_n + right_n) ? (left_sum + right_sum) / (left_n + right_n) : 0;
+
+  // Print the report
+  printf("\n===== DRIVETRAIN TEST (%d mV) =====\n", TEST_VOLTAGE);
+  printf("Side Port   RPM    mA   Temp  Status\n");
+  int problems = 0;
+  char first_problem[20] = "";
+  for (auto& r : readings) {
+    const char* status = "OK";
+    if (!r.connected)                    status = "DISCONNECTED";
+    else if (r.velocity < 0)             status = "BACKWARDS (check port sign)";
+    else if (r.velocity < 0.85 * all_avg) status = "SLOW (friction or bad motor)";
+    else if (r.temp >= 55)               status = "HOT (let it cool)";
+
+    if (r.connected)
+      printf(" %s   %3d  %5.0f  %4.0f  %4.0fC  %s\n", r.side, r.port, r.velocity, r.current, r.temp, status);
+    else
+      printf(" %s   %3d     --    --     --  %s\n", r.side, r.port, status);
+
+    if (status[0] != 'O') {
+      if (problems == 0) snprintf(first_problem, sizeof(first_problem), "P%d %.12s", r.port, status);
+      problems++;
+    }
+  }
+  printf("Left avg: %.0f rpm   Right avg: %.0f rpm\n", left_avg, right_avg);
+
+  // A robot curves toward its slower side
+  double diff = left_avg - right_avg;
+  if (std::abs(diff) > 0.05 * all_avg) {
+    printf("%s side is %.0f rpm slower: robot will drift %s.\n",
+           diff > 0 ? "Right" : "Left", std::abs(diff), diff > 0 ? "RIGHT" : "LEFT");
+  } else {
+    printf("Sides are balanced.\n");
+  }
+  printf("===================================\n");
+
+  // Short summary on the controller (it needs ~50 ms between prints)
+  master.clear();
+  pros::delay(60);
+  master.print(0, 0, "L:%4.0f R:%4.0f", left_avg, right_avg);
+  pros::delay(60);
+  if (problems == 0) master.print(1, 0, "ALL MOTORS OK");
+  else               master.print(1, 0, "%d PROBLEM(S)", problems);
+  pros::delay(60);
+  if (problems > 0) master.print(2, 0, "%s", first_problem);
+  pros::delay(60);
+}
