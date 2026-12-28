@@ -74,6 +74,7 @@ void initialize() {
    Auton("My auton", auton),
    //Auton("Left auton", mirror_test),
     //Auton("Other auton", auton_left),
+    //Auton("Skills auton", auton_skills_right),
     Auton("Drive Example\n\nDrive forward and come back.", drive_example),
     Auton("Turn Example\n\nTurn 3 times.", turn_example),
     Auton("Drive and Turn\n\nDrive forward, turn, come back. ", drive_and_turn),

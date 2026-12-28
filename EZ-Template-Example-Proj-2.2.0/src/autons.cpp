@@ -248,10 +248,10 @@ void interfered_example() {
 void auton(){
   //toggle and claw close
   claw.move(-100);
-  //chassis.set_drive_pid(-1, DRIVE_SPEED);
-  //chassis.wait_drive();
-  toggle.move(-127);
-  pros::delay(700);
+  chassis.set_drive_pid(-1, DRIVE_SPEED);
+  chassis.wait_drive();
+  toggle.move(-100);
+  pros::delay(800);
   toggle.move(0);
   lift.move(70);
   pros::delay(50);
@@ -263,8 +263,11 @@ void auton(){
   chassis.wait_drive();
 
   //drive to goal
+  lift.move(50);
+  pros::delay(100);
+  lift.move(0);
   chassis.set_drive_pid(13, 120);
-  lift.move(60);
+  lift.move(75);
   chassis.wait_drive();
   lift.move(0);
 
@@ -307,7 +310,7 @@ void auton(){
 
   //drive to get cup
   chassis.set_drive_pid(20, 127);
-  lift.move(55);
+  lift.move(60);
   chassis.wait_drive();
   lift.move(0);
   lift.move(-100);
@@ -336,10 +339,10 @@ void auton(){
   claw.move(-127);
   pros::delay(400);
   claw.move(-20);
-  lift.move(90);
+  lift.move(55);
   chassis.wait_drive();
   lift.move(0);
-  lift.move(86);
+  lift.move(86.5);
   chassis.set_turn_pid(264, 110);
   chassis.wait_drive();
   chassis.set_drive_pid(17.5, 120);
@@ -421,7 +424,7 @@ void auton_left(){
 
   chassis.set_drive_pid(-18, DRIVE_SPEED);
   chassis.wait_drive();
-  chassis.set_turn_pid(-135, TURN_SPEED);
+  chassis.set_turn_pid(-100, TURN_SPEED);
   chassis.wait_drive();
   chassis.set_drive_pid(23, DRIVE_SPEED);
   lift.move(-60);
@@ -430,7 +433,7 @@ void auton_left(){
   clawIntakeLeft.move(-127);
   clawIntakeRight.move(-127);
   chassis.set_drive_pid(4, 20);
-  chassis.set_turn_pid(-135, 90);
+  chassis.set_turn_pid(-100, 90);
   chassis.wait_drive();
   chassis.set_drive_pid(15, 90);
   lift.move(60);
@@ -499,17 +502,17 @@ void mirror_test(){
   chassis.set_drive_pid(9.5, 127);
   chassis.wait_drive();
 
-  // turn to get other cup
+  // turn to get other cu
+  lift.move(45);
   chassis.set_turn_pid(-180, 90);
   chassis.wait_drive();
 
   // drive to get cup
-  lift.move(40);
   chassis.set_drive_pid(22, 120);
   chassis.wait_drive();
   lift.move(0);
 
-  lift.move(-90);
+  lift.move(-10);
   pros::delay(400);
   lift.move(0);
 
@@ -557,6 +560,263 @@ void mirror_test(){
 
   lift.move(-127);
 
+}
 
+void auton_skills_right(){
+  //grab pin+spin toggle
+  claw.move(90);
+  toggle.move(100);
+  pros::delay(500);
+  toggle.move(0);
+  //move to goal
+  chassis.set_swing_pid(ez::LEFT_SWING, 62.5, TURN_SPEED);
+  chassis.wait_drive();
+  lift.move(50);
+  pros::delay(100);
+  lift.move(0);
+  chassis.set_drive_pid(13, 120);
+  lift.move(75);
+  chassis.wait_drive();
+  lift.move(0);
+ lift.move(-70);
+  pros::delay(700);
+  lift.move(0);
+  claw.move(127);
+  pros::delay(100);
+  claw.move(0);
 
+  //drive back and turn
+  chassis.set_drive_pid(-19, 127);
+  chassis.wait_drive();
+  chassis.set_turn_pid(33, 110);
+  chassis.wait_drive();
+
+  //drive to scoring element and grab
+  chassis.set_drive_pid(33, 127);
+  claw.move(127);
+  lift.move(-60);
+  chassis.wait_drive();
+  lift.move(0);
+  claw.move(0);
+  clawIntakeLeft.move(-127);
+  clawIntakeRight.move(-127);
+  chassis.set_drive_pid(4, 25);
+  chassis.wait_drive();
+  claw.move(-127);
+  pros::delay(350);
+  lift.move(127);
+  pros::delay(80);
+  lift.move(0);
+  chassis.set_drive_pid(10, 127);
+  chassis.wait_drive();
+
+  //turn to get other cup
+  chassis.set_turn_pid(182, 110);
+  chassis.wait_drive();
+
+  //drive to get cup
+  chassis.set_drive_pid(20, 127);
+  lift.move(60);
+  chassis.wait_drive();
+  lift.move(0);
+  lift.move(-100);
+  pros::delay(400);
+  lift.move(0);
+  claw.move(127);
+  pros::delay(150);
+  claw.move(0);
+  
+  //drive to stack
+  chassis.set_drive_pid(-20, 120);
+  chassis.wait_drive();
+  chassis.set_turn_pid(140, 127);
+  chassis.wait_drive();
+  chassis.set_drive_pid(23, 80);
+  lift.move(-60);
+  chassis.wait_drive();
+  lift.move(0);
+  clawIntakeLeft.move(-127);
+  clawIntakeRight.move(-127);
+  chassis.set_drive_pid(5, 25);
+  chassis.wait_drive();
+  chassis.set_drive_pid(9, 100);
+
+  //stack cups
+  claw.move(-127);
+  pros::delay(400);
+  claw.move(-20);
+  lift.move(55);
+  chassis.wait_drive();
+  lift.move(0);
+  lift.move(86.5);
+  chassis.set_turn_pid(264, 110);
+  chassis.wait_drive();
+  chassis.set_drive_pid(17.5, 120);
+  pros::delay(75);
+  lift.move(0);
+  chassis.wait_drive();
+  lift.move(-127);
+  pros::delay(500);
+  lift.move(0);
+
+  //cone 4
+  //go to loader
+  chassis.set_drive_pid(-19, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(25, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //grab cup
+  claw.move(90);
+  pros::delay(500);
+  claw.move(0);
+  clawIntakeLeft.move(90);
+  clawIntakeRight.move(90);
+
+  //lift move up while move
+  lift.move(25);
+
+  //go back to the scoring element
+  chassis.set_drive_pid(-25, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(19, DRIVE_SPEED);
+  chassis.wait_drive();
+  
+  //lift down
+  lift.move(0);
+  lift.move(-100);
+  pros::delay(150);
+  claw.move(-100);
+  pros::delay(100);
+  lift.move(0);
+  claw.move(0);
+
+  //cone 5
+  //drive back to loader
+  chassis.set_drive_pid(-19, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-100,TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(20, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //grab pin and lift
+  claw.move(90);
+  pros::delay(300);
+  claw.move(0);
+  clawIntakeLeft.move(90);
+  clawIntakeRight.move(90);
+  lift.move(20);
+
+  //move back to loader
+  chassis.set_drive_pid(-20, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(19, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //lift down
+  lift.move(-90);
+  claw.move(-50);
+  pros::delay(250);
+  claw.move(0);
+  lift.move(0);
+
+  //cone 6(pin for the other cup)
+  //drive to loader
+  chassis.set_drive_pid(-19, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(20, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //grab pin
+  lift.move(25);
+  pros::delay(20);
+  lift.move(0);
+  claw.move(-90);
+  pros::delay(200);
+  claw.move(0);
+
+  //lift and claw move constantly
+  lift.move(10);
+  clawIntakeLeft.move(-90);
+  clawIntakeRight.move(-90);
+
+  //drive to scoring element
+  chassis.set_drive_pid(-10, 25);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-160, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(20, DRIVE_SPEED);
+  chassis.wait_drive();
+  
+  //lift down
+  lift.move(-20);
+  claw.move(70);
+  pros::delay(150);
+  claw.move(0);
+  lift.move(0);
+
+  //cone 7
+  //to loader
+  chassis.set_drive_pid(-15, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(10, DRIVE_SPEED);
+  chassis.wait_drive();
+  
+  //grab cup
+  lift.move(-50);
+  pros::delay(100);
+  lift.move(0);
+  claw.move(-90);
+  pros::delay(100);
+  claw.move(0);
+
+  //sustained movement of lift and claw
+  clawIntakeLeft.move(-90);
+  clawIntakeRight.move(-90);
+  lift.move(20);
+
+  //drive back to scoring element
+  chassis.set_drive_pid(-10, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(-100, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(20, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //take toggle
+  //drive to back
+  chassis.set_drive_pid(-10, DRIVE_SPEED);
+  chassis.wait_drive();
+  chassis.set_turn_pid(90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(17, DRIVE_SPEED);
+  chassis.wait_drive();
+
+  //turn and drive to toggle
+  chassis.set_turn_pid(-90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(34, DRIVE_SPEED);
+  chassis.wait_drive();
+  
+  //turn so back face toggle and drive backward so touch toggle
+  chassis.set_turn_pid(-90, TURN_SPEED);
+  chassis.wait_drive();
+  chassis.set_drive_pid(-5, 127);
+  chassis.wait_drive();
+
+  //turn toggle
+  toggle.move(-100);
+  pros::delay(600);
+  toggle.move(0);
 }

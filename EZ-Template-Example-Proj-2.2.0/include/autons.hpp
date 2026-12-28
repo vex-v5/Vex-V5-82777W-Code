@@ -18,3 +18,4 @@ void two_mogo_constants();
 void auton();
 void auton_left();
 void mirror_test();
+void auton_skills_right();
